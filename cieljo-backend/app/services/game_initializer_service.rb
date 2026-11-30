@@ -15,7 +15,7 @@ class GameInitializerService
   def generate_deck
     cards_to_create = []
 
-    # 1. Exact Skyjo card distribution
+    # 1. Card distribution of the deck
     distribution = {
       -2 => 5,
       -1 => 15

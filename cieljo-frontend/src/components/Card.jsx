@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAnimationsAllowed } from '../contexts/AnimationsContext';
 import './Card.scss';
 
-// A single Skyjo card: plain black when face down, its value in a bordered box when face up.
+// A single card: plain black when face down, its value in a bordered box when face up.
 // When onClick is given, the card is rendered as a button the player can click (or press with the keyboard).
 // When onPointerDown is given, the card can be dragged (see hooks/useCardDrag.js), and clicked as well.
 // label names the card for screen readers (see game/cardLabel.js); pressed makes the button a toggle
