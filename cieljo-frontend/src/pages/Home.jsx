@@ -165,7 +165,7 @@ export default function Home() {
 
           <div className="home__panel">
             <h3>🎮 Game actions</h3>
-            <p>The lobby is ready. You can now create or join a Skyjo table.</p>
+            <p>The lobby is ready. You can now create or join a table.</p>
 
             <button
               onClick={handleCreateGame}

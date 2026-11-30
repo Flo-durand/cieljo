@@ -16,7 +16,7 @@ class Game < ApplicationRecord
 
   # Number of cards each player reveals at the start of the game
   INITIAL_REVEAL_COUNT = 2
-  # The official Skyjo rules are for 2 to 8 players
+  # A game has 2 to 8 players
   MAX_PLAYERS = 8
   # The game ends with the round in which a player reaches this total score
   END_SCORE = 100

@@ -378,7 +378,7 @@ export default function GameRoom() {
     <AnimationsContext.Provider value={allowAnimations}>
       <div className="game-room">
         <div className="game-room__side game-room__side--left">
-          <h2 className="game-room__title">🎰 Skyjo table: Cieljo</h2>
+          <h2 className="game-room__title">🎰 Cieljo table</h2>
           {error && <p className="game-room__error">{error}</p>}
         </div>
 

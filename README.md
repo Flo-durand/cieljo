@@ -1,6 +1,6 @@
 # Cieljo
 
-Cieljo is a multiplayer online card game in the style of **Skyjo**. Players create or join a game room with a 4-character code and play against each other in their browser.
+Cieljo is a multiplayer online card game. Players create or join a game room with a 4-character code and play against each other in their browser.
 
 > 🚧 Work in progress: accounts, game rooms, the deal, the reveal of the first cards, the turns, the removal of columns and the rounds with their scores work: a game is played in several rounds until a player reaches 100 points.
 
@@ -49,7 +49,7 @@ By default the frontend calls the API at `http://localhost:3000/api/v1`, and the
 
 1. Open http://localhost:5173/auth and create an account, then log in.
 2. On the home page, **create a game**. You are taken to the room `/game/<ROOM_CODE>`, shown as a green table with the room code in the middle.
-3. Share the room code. Other players join it from the home page and sit around the table: **2 to 8 players**, as in the official rules. The lobby shows how many players have joined ("3/8 players"). You always sit at the bottom center; the others are seated clockwise in turn order, one per place, in the 7 places around you.
+3. Share the room code. Other players join it from the home page and sit around the table: **2 to 8 players**. The lobby shows how many players have joined ("3/8 players"). You always sit at the bottom center; the others are seated clockwise in turn order, one per place, in the 7 places around you.
 4. Once at least 2 players are seated, the host clicks **Start the game**. The room code fades out, the draw pile appears, and the cards are dealt: 12 face-down cards to each player (a 3×4 grid), then one card is flipped onto the discard pile.
 5. Each player reveals 2 cards of their grid by clicking them. Once everyone has, the player with the highest total plays first.
 6. On your turn, either:
@@ -138,7 +138,7 @@ Each component's `.scss` file sits next to its `.jsx` file.
 - **Game**: has a unique 4-character `room_code`, a `status` (`pending`, `in_progress`, `round_over` between two rounds, or `finished`), a `round_number` and a `current_player`. The host is the player who created the game.
 - **Player**: links a `User` to a `Game`, with a `score` (the total of the rounds), a `turn_order` and `ready_for_next_round`. **RoundResult** keeps the points of each player for each round. A game has 2 to 8 players (`Game::MAX_PLAYERS`).
 - **Card**: has a `value`, a `location` (`draw_pile`, `player_grid`, `discard_pile` or `hand` for the card the current player has drawn), `is_face_up`, and a `row`/`column` in a player's grid.
-- The deck uses the Skyjo distribution of 150 cards: -2 ×5, -1 ×15, and 0 to 12 ×10 each. It is shuffled when the game is created.
+- The deck has 150 cards: -2 ×5, -1 ×15, and 0 to 12 ×10 each. It is shuffled when the game is created.
 - **Reveal phase**: after the deal, the game is `in_progress` without a `current_player` until every player has revealed 2 cards. The player who ended the previous round then plays first; in the first round (or if that player has quit), the player with the highest total (on a tie, the first in turn order).
 - **Turns**: the current player draws a card (`games.drawn_from` remembers whether it comes from the draw pile or the discard pile), then swaps it or, for a draw pile card, discards it and reveals a grid card. The turn then goes to the next player in turn order. When the draw pile is empty, it is refilled with the discard pile except its top card.
 - **Column removal**: after a move, a column of 3 face-up cards of the same value goes onto the discard pile; the other cards keep their row and column, and the grid closes up on screen.
